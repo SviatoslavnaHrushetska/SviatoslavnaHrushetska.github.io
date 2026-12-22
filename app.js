@@ -29,9 +29,20 @@ document.addEventListener('pointerdown', startVideo, {passive: true});
 startVideo();
 
 const loader = document.querySelector('.preloader');
-const minimum = new Promise(resolve => setTimeout(resolve, 1650));
+const minimum = new Promise(resolve => setTimeout(resolve, 4000));
+// Request both Latin and Cyrillic glyphs before the first screen is revealed.
+const fontSample = 'Святославна Грушецька Психотерапія 0123456789 €';
+const fontsReady = document.fonts ? Promise.race([
+  Promise.allSettled([
+    ...[300, 400, 500, 600].map(weight => document.fonts.load(`${weight} 16px Montserrat`, fontSample)),
+    document.fonts.load('500 32px "Cormorant Garamond"', fontSample),
+    document.fonts.load('italic 500 32px "Cormorant Garamond"', fontSample),
+    document.fonts.load('400 32px "Instrument Serif"', fontSample),
+    document.fonts.load('italic 400 32px "Instrument Serif"', fontSample)
+  ]), new Promise(resolve => setTimeout(resolve, 4000))
+]) : Promise.resolve();
 const ready = Promise.race([new Promise(resolve => {if(document.readyState === 'complete') resolve(); else window.addEventListener('load', resolve, {once:true});}),new Promise(resolve => setTimeout(resolve, 2400))]);
-Promise.all([minimum,ready]).then(()=>{loader.classList.add('is-done');setTimeout(()=>{loader.hidden=true;},450);});
+Promise.all([minimum,ready,fontsReady]).then(()=>{loader.classList.add('is-done');setTimeout(()=>{loader.hidden=true;},450);});
 
 // Shared modal controller: native focus trapping and Escape handling.
 document.addEventListener('click', event => {
@@ -86,7 +97,7 @@ if ('IntersectionObserver' in window && !motionPreference.matches) {
   }, {threshold: 0, rootMargin: '0px 0px -12px 0px'});
   const targets = [];
   document.querySelectorAll('main section').forEach(section => {
-    const elements = section.querySelectorAll('h1, h2, h3, h4, h5, p, .appointment, .button, .groups-socials, .contact-links > *, .portrait img, .faq-question');
+    const elements = section.querySelectorAll('.portrait img, .groups-socials');
     let index = 0;
     elements.forEach(element => {
       // Timeline has its own staged animation; status messages must stay visible.
@@ -98,7 +109,7 @@ if ('IntersectionObserver' in window && !motionPreference.matches) {
     });
   });
   // Start after the preloader so the hero entrance is actually visible.
-  Promise.all([minimum, ready]).then(() => {
+  Promise.all([minimum, ready, fontsReady]).then(() => {
     setTimeout(() => targets.forEach(element => {
       if (motionPreference.matches) element.classList.remove('motion-pending');
       else observer.observe(element);

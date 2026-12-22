@@ -35,7 +35,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@100;300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Instrument+Serif:ital@0;1&family=Montserrat:wght@100;300;400;500;600;700&display=optional"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
@@ -55,7 +55,7 @@
     <script>
       setTimeout(function () {
         document.querySelector(".preloader").hidden = true;
-      }, 3500);
+      }, 6500);
     </script>
     <header class="header">
       <a class="brand" href="#home" aria-label="Святославна Грушецька — головна"
@@ -346,7 +346,10 @@
                     <h5>Індивідуальна супервізія</h5>
                     <p class="price-note">50 хвилин</p>
                   </div>
-                  <p class="price">2 000 <small>грн</small></p>
+                  <div>
+                    <p class="price">2 000 <small>грн</small></p>
+                    <p class="price-note">/ 40 €</p>
+                  </div>
                 </div>
                 <div class="tariff">
                   <div>
@@ -355,7 +358,7 @@
                   </div>
                   <div>
                     <p class="price">2 000 <small>грн</small></p>
-                    <p class="price-note">за зустріч</p>
+                    <p class="price-note">/ 40 € · за зустріч</p>
                   </div>
                 </div>
                 <h4 class="service-caption">Для акредитованих спеціалістів</h4>
@@ -364,7 +367,10 @@
                     <h5>Індивідуальна супервізія</h5>
                     <p class="price-note">50 хвилин</p>
                   </div>
-                  <p class="price">2 500 <small>грн</small></p>
+                  <div>
+                    <p class="price">2 500 <small>грн</small></p>
+                    <p class="price-note">/ 45 €</p>
+                  </div>
                 </div>
               </div>
               <a
@@ -478,8 +484,20 @@
               клуби, лекції та навчальні заходи для психологів і
               психотерапевтів.
             </p>
-            <p>Актуальні програми та анонси публікую окремо.</p>
+            <p>Актуальні програми та анонси — нижче та в моїх соціальних мережах.</p>
           </div>
+          <article class="workshop-card" aria-labelledby="workshop-card-title">
+            <button class="workshop-poster" type="button" data-modal-open="workshop-modal" aria-label="Переглянути майстерню та програму" aria-haspopup="dialog" aria-controls="workshop-modal">
+              <img src="img/workshop-2027.webp" alt="Афіша майстерні Олени Арсірій та Святославни Грушецької" width="1248" height="1248" loading="lazy" />
+            </button>
+            <div class="workshop-summary">
+              <p class="workshop-kicker">25 січня — 17 травня 2027</p>
+              <h3 class="item-title" id="workshop-card-title">На шляху до<br class="workshop-break" /> сертифікації 6.0</h3>
+              <p class="body-text">Хвилюєтесь перед сертифікацією? Запрошуємо на майстерню для гештальт-терапевтів другого ступеня навчання.</p>
+              <p class="workshop-meta">9 онлайн-зустрічей · 2 200 грн за зустріч</p>
+              <button type="button" class="workshop-link" data-modal-open="workshop-modal" aria-haspopup="dialog" aria-controls="workshop-modal">Про майстерню та програму <svg viewBox="0 0 72 16" aria-hidden="true"><path d="M1 8H70M63 1l7 7-7 7"/></svg></button>
+            </div>
+          </article>
           <div class="groups-socials">
             <a
               href="https://www.instagram.com/hrushetska.psy/"
@@ -507,7 +525,7 @@
       </section>
       <section
         id="education"
-        class="section section--white education"
+        class="section section--taupe education"
         aria-labelledby="education-title"
       >
         <div class="container education-layout">
@@ -953,12 +971,12 @@
                   d="M3 10.5 21 3l-4 18-6-5-3 3v-6l10-7-12 6z"
                   stroke-linejoin="round"
                 /></svg
-              ><span>Telegram-канал</span><strong>Долучитися до каналу</strong
+              ><span>Telegram-канал</span><strong>«Психологія за межами кабінету»</strong
               ><svg viewBox="0 0 72 16" aria-hidden="true">
                 <path d="M1 8H70M63 1l7 7-7 7" /></svg
             ></a>
             <a
-              href="https://t.me/+380639972545"
+              href="https://t.me/psy_hrushetska"
               target="_blank"
               rel="noopener noreferrer"
               ><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -967,7 +985,7 @@
                   stroke-linejoin="round"
                 /></svg
               ><span>Telegram для особистого зв’язку</span
-              ><strong>+380 63 997 25 45</strong
+              ><strong>@psy_hrushetska</strong
               ><svg viewBox="0 0 72 16" aria-hidden="true">
                 <path d="M1 8H70M63 1l7 7-7 7" /></svg
             ></a>
@@ -1129,5 +1147,17 @@
         </a>
       </div>
     </dialog>
+  <dialog class="modal workshop-modal" id="workshop-modal" aria-labelledby="workshop-title">
+<div class="workshop-modal-bar"><span>Майстерня</span><button type="button" class="close" data-modal-close aria-label="Закрити" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20"/></svg></button></div>
+<div class="modal-content workshop-content">
+<header class="workshop-heading"><p class="workshop-kicker">25 січня — 17 травня 2027 · Онлайн</p><h2 class="section-title" id="workshop-title">На шляху до сертифікації 6.0</h2></header>
+<div class="body-text text-stack"><h3 class="item-title">Хвилюєтесь перед сертифікацією?</h3><p>Чи достатньо я знаю? Чи зможу я провести сертифікаційну сесію й обґрунтувати свої рішення? Як поєднати теорію з реальним терапевтичним процесом?</p><p>Знайомі питання? Ми з Оленою Арсірій запрошуємо на шостий сезон майстерні «На шляху до сертифікації 6.0» для гештальт-терапевтів другого ступеня навчання, які готуються до сертифікації.</p></div>
+<div class="body-text text-stack"><h3 class="item-title">Що на вас чекає</h3><p>9 онлайн-зустрічей. Кожна поєднує лекцію з обговоренням і практичну роботу з вашим терапевтичним матеріалом за супервізійної підтримки ведучих та з аналізом групового процесу. Останню зустріч присвятимо сертифікаційній сесії в безпечних умовах групи.</p><p>Формування програми частково орієнтується на Gestalt Therapy Fidelity Scale (GTFS) — шкалу, розроблену для оцінювання відповідності терапевтичної роботи принципам гештальт-терапії.</p></div>
+<section><h3 class="item-title">Програма</h3><ol class="workshop-program"><li><time datetime="2027-01-25">25.01</time><span>Вступ: вимоги до сертифікації, цикл контакту, чим сертифікаційна сесія відрізняється від роботи з клієнтом</span></li><li><time datetime="2027-02-08">08.02</time><span>Терапевтичний альянс: інклюзія, присутність, підкріплення</span></li><li><time datetime="2027-02-22">22.02</time><span>«Тут і зараз» і парадоксальна теорія змін</span></li><li><time datetime="2027-03-08">08.03</time><span>Феноменологічна практика та «Ід-ситуація»</span></li><li><time datetime="2027-03-22">22.03</time><span>Тілесні прояви, соматичний експеримент, сенситивність до сорому</span></li><li><time datetime="2027-04-05">05.04</time><span>Польова парадигма</span></li><li><time datetime="2027-04-19">19.04</time><span>Контактні процеси</span></li><li><time datetime="2027-05-03">03.05</time><span>Експериментальний підхід</span></li><li><time datetime="2027-05-17">17.05</time><span>Прощання та сертифікаційна сесія</span></li></ol></section>
+<p class="workshop-notice body-text"><strong>Важливо:</strong> майстерня не навчає писати сертифікаційну роботу й оформлювати клінічний випадок. Наш фокус — розвиток терапевтичного мислення.</p>
+<section><h3 class="item-title">Організаційно</h3><dl class="workshop-facts"><div><dt>Старт</dt><dd>25 січня 2027 року, понеділки двічі на місяць</dd></div><div><dt>Час</dt><dd>18:00–22:00 за київським часом</dd></div><div><dt>Вартість</dt><dd>2 200 грн за зустріч, передплата 50% для підтвердження участі</dd></div><div><dt>Група</dt><dd>До 10 учасників</dd></div></dl></section>
+<section class="body-text text-stack"><h3 class="item-title">Ведучі</h3><div class="workshop-hosts"><div><h4>Олена Арсірій</h4><p>Сертифікована й акредитована гештальт-терапевтка, супервізорка та асоційована тренерка НАГТУ.</p></div><div><h4>Святославна Грушецька</h4><p>Лікарка-психологиня, сертифікована й акредитована гештальт-терапевтка та супервізорка НАГТУ.</p></div></div></section>
+<a class="button button--sage" href="https://t.me/+380639972545" target="_blank" rel="noopener noreferrer">Записатися на майстерню <svg viewBox="0 0 72 16" aria-hidden="true"><path d="M1 8H70M63 1l7 7-7 7"/></svg></a>
+</div></dialog>
   </body>
 </html>
