@@ -1749,6 +1749,11 @@ html {
   line-height: 1.7;
   color: var(--sage);
 }
+
+.workshop-meta {
+  text-align: center;
+  margin: auto;
+}
 .workshop-summary .item-title {
   font-size: clamp(36px, 4.6vw, 66px);
   font-weight: 400;
@@ -1782,7 +1787,6 @@ html {
   max-height: calc(100dvh - 32px);
   background: var(--cream);
   overscroll-behavior: contain;
-  position: relative;
 }
 .workshop-modal-bar {
   position: sticky;
