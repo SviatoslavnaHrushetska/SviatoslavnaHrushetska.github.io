@@ -1593,8 +1593,8 @@ html {
 /* Contact interlude */
 .contacts {
   background:
-    linear-gradient(#f5f3ee99, #f5f3eeaa),
-    url(img/loader.webp) center/cover no-repeat,
+    linear-gradient(#f9f8f599, #f5f3eeaa),
+    url(img/contacts.webp) center/cover no-repeat,
     var(--cream);
   color: #252923;
 }
@@ -1782,6 +1782,7 @@ html {
   max-height: calc(100dvh - 32px);
   background: var(--cream);
   overscroll-behavior: contain;
+  position: relative;
 }
 .workshop-modal-bar {
   position: sticky;
@@ -1794,13 +1795,18 @@ html {
   background: var(--cream);
   font-size: 13px;
   color: var(--sage);
+  padding-top: 20px;
 }
-.workshop-modal-bar .close {
+.workshop-modal .close {
   color: var(--ink);
+  position: absolute;
+  top: 2px;
+  right: 2px;
 }
 .workshop-content {
-  padding: clamp(24px, 6vw, 64px);
-  padding-top: 16px;
+  padding: clamp(28px, 5vw, 64px);
+  padding-top: 0;
+
   gap: 38px;
 }
 .workshop-heading {
@@ -1876,11 +1882,7 @@ html {
     gap: 28px;
     margin-bottom: 0;
   }
-  .workshop-kicker,
-  .workshop-meta {
-    text-align: center;
-    margin: auto;
-  }
+
   .workshop-summary .item-title,
   .workshop-summary .body-text {
     text-align: center;
