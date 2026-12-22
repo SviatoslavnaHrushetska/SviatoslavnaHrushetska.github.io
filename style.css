@@ -306,6 +306,12 @@ svg {
   padding: 0;
   flex-shrink: 0;
   box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .close svg {
   width: 16px;
@@ -492,7 +498,7 @@ body:has(dialog[open]) {
     justify-content: flex-start;
   }
   .hero h1 {
-    font-size: clamp(30px, 15vw, 52px);
+    font-size: clamp(30px, 8.4vw, 48px);
     margin-bottom: 12px;
   }
   .intro {
@@ -501,7 +507,7 @@ body:has(dialog[open]) {
     line-height: 1.5;
   }
   .profession {
-    font-size: clamp(25px, 7vw, 35px);
+    font-size: clamp(25px, 6.4vw, 35px);
     margin-bottom: 17px;
   }
   .appointment {
@@ -532,22 +538,6 @@ body:has(dialog[open]) {
   }
   .socials {
     width: 100%;
-  }
-}
-@media (max-width: 760px) and (max-height: 740px) {
-  .portrait {
-    height: 46svh;
-  }
-  .hero h1 {
-    font-size: clamp(30px, 8.4vw, 48px);
-    margin-bottom: 9px;
-  }
-  .profession {
-    font-size: 25px;
-    margin-bottom: 12px;
-  }
-  .intro {
-    margin-bottom: 10px;
   }
 }
 /* Loader uses the supplied vector, revealed as a signature. */
@@ -585,20 +575,6 @@ body:has(dialog[open]) {
   }
   to {
     clip-path: inset(0 0 0 0);
-  }
-}
-@media (max-width: 760px) and (max-height: 620px) {
-  .portrait {
-    height: 38svh;
-  }
-  .hero-content {
-    padding-inline: 20px;
-  }
-  .hero h1 {
-    font-size: clamp(28px, 8.4vw, 40px);
-  }
-  .profession {
-    font-size: 23px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -677,6 +653,8 @@ body:has(dialog[open]) {
 }
 /* Screen-by-screen navigation; oversized content remains scrollable. */
 html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-padding-top: 76px;
   scroll-snap-type: none;
   scroll-behavior: smooth;
@@ -924,6 +902,7 @@ html {
   width: 100%;
   min-height: 52px;
   padding: 14px 20px;
+  background: rgb(234 230 221 / 60%);
 }
 .service-card--wide {
   grid-column: 1 / -1;
@@ -1331,12 +1310,21 @@ html {
   font-size: clamp(14px, 1.25vw, 19px);
   color: var(--ink);
 }
-.marquee-track span {
+
+.marquee-track > div span {
+  padding-left: 5px;
+  padding-right: 8px;
+  opacity: 0.7;
+}
+.marquee-track .marquee-icon {
   display: inline-block;
+  width: 0.55em;
+  height: 0.55em;
   margin-inline: 32px;
-  font-size: 0.45em;
   vertical-align: middle;
   color: var(--brown);
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 @keyframes professional-marquee {
   to {
@@ -1807,9 +1795,8 @@ html {
   font-size: 13px;
   color: var(--sage);
 }
-.workshop-modal-bar .close:focus-visible {
-  outline: 2px solid var(--sage);
-  outline-offset: -3px;
+.workshop-modal-bar .close {
+  color: var(--ink);
 }
 .workshop-content {
   padding: clamp(24px, 6vw, 64px);

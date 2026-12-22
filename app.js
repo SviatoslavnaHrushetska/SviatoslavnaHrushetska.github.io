@@ -60,11 +60,11 @@ startVideo();
 const loader = document.querySelector(".preloader");
 const minimum = new Promise((resolve) => setTimeout(resolve, 2700));
 // Request both Latin and Cyrillic glyphs before the first screen is revealed.
-const fontSample = "Святославна Грушецька Психотерапія 0123456789 €";
+const fontSample = [...new Set(document.body.textContent)].join("");
 const fontsReady = document.fonts
   ? Promise.race([
       Promise.allSettled([
-        ...[300, 400, 500, 600].map((weight) =>
+        ...[300, 400, 500, 600, 700].map((weight) =>
           document.fonts.load(`${weight} 16px Montserrat`, fontSample),
         ),
         document.fonts.load('500 32px "Cormorant Garamond"', fontSample),
